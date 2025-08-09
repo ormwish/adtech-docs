@@ -2,6 +2,13 @@
 
 This repo hosts interactive docs (MkDocs + Material) for Inventory Splitting and Ad Pod Logic.
 
+## Status Badges
+
+Pending first successful run:
+
+![CodeQL](https://github.com/REPO_OWNER/REPO_NAME/actions/workflows/codeql.yml/badge.svg)
+
+
 ## Quick start
 
 1) Create venv and install deps

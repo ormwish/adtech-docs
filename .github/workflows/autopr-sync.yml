@@ -1,0 +1,33 @@
+name: Auto Sync Docs PR
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+
+jobs:
+  ensure-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update docs PR
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: docs/auto-sync
+          base: master
+          title: "docs: auto-sync content changes"
+          commit-message: "docs: auto-sync content changes"
+          body: |
+            Automated sync of documentation changes.
+            Regenerate issues & rebuild site as needed.
+          add-paths: |
+            docs/**
+            mkdocs.yml
+            TODO.md
+            scripts/generate_issues.py
