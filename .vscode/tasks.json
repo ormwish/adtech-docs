@@ -1,0 +1,49 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Python: Create venv",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"venv",
+				".venv"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Docs: Install deps",
+			"type": "shell",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				". ./.venv/Scripts/Activate.ps1; pip install -r requirements.txt"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Docs: Serve",
+			"type": "shell",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				". ./.venv/Scripts/Activate.ps1; mkdocs serve -a 127.0.0.1:8000"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Docs: Build",
+			"type": "shell",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				". ./.venv/Scripts/Activate.ps1; mkdocs build"
+			],
+			"problemMatcher": []
+		}
+	]
+}

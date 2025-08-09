@@ -1,0 +1,70 @@
+{
+  "id": "13454415",
+  "duration": "00:00:20",
+  "skip_offset": "05:00",
+  "tracking_events": [
+    {
+      "event": "creativeView",
+      "url": "https://ads.adfox.ru/721500/event?hash=b24343229e49c99b&rand=jwwqgye&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=c&p2=hyxp"
+    },
+    {
+      "event": "start",
+      "url": "https://ads.adfox.ru/721500/event?hash=d44890c210f1616a&rand=keashav&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=d&p2=hyxp"
+    },
+    {
+      "event": "firstQuartile",
+      "url": "https://ads.adfox.ru/721500/event?hash=501143d106be7d08&rand=hugspsb&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=e&p2=hyxp"
+    },
+    {
+      "event": "midpoint",
+      "url": "https://ads.adfox.ru/721500/event?hash=22ceb4164e03e9f5&rand=dmrcasi&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=f&p2=hyxp"
+    },
+    {
+      "event": "thirdQuartile",
+      "url": "https://ads.adfox.ru/721500/event?hash=d8c9c9c43f027bed&rand=hgegzgx&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=g&p2=hyxp"
+    },
+    {
+      "event": "complete",
+      "url": "https://ads.adfox.ru/721500/event?hash=70c64eb7853397f7&rand=mxmsfgk&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=h&p2=hyxp"
+    },
+    {
+      "event": "mute",
+      "url": "https://ads.adfox.ru/721500/event?hash=f2af353dbe91c2ff&rand=goqluci&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=i&p2=hyxp"
+    },
+    {
+      "event": "unmute",
+      "url": "https://ads.adfox.ru/721500/event?hash=7013be22f1a0d5f5&rand=ngyqhtk&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=j&p2=hyxp"
+    },
+    {
+      "event": "pause",
+      "url": "https://ads.adfox.ru/721500/event?hash=213ca2dd965bde2e&rand=cmkkvfk&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=k&p2=hyxp"
+    },
+    {
+      "event": "resume",
+      "url": "https://ads.adfox.ru/721500/event?hash=1df2c9ec64768d51&rand=gvbplvr&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=l&p2=hyxp"
+    },
+    {
+      "event": "fullscreen",
+      "url": "https://ads.adfox.ru/721500/event?hash=f05c2fc84c7428b5&rand=jtivfky&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=n&p2=hyxp"
+    },
+    {
+      "event": "exitFullscreen",
+      "url": "https://ads.adfox.ru/721500/event?hash=392aeaea5fdb93b3&rand=npudarp&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=o&p2=hyxp"
+    },
+    {
+      "event": "close",
+      "url": "https://ads.adfox.ru/721500/event?hash=ea2811def96d6b3c&rand=etumro&p5=bdlmzn&sj=dxSvYuAPyL3sMnChOTiEbJD7GvZ01IVBQSf_3MC90saR_Czu0tb_vkUOEyATrQ%3D%3D&lts=fpvmitg&pr=a&p1=dfcbb&rqs=5IrpeYC_UofkkkVn6QCzud01a60UcrI4&pm=m&p2=hyxp"
+    }
+  ],
+  "media_files": [
+    {
+      "url": "https://strm.yandex.ru/vh-adfox-converted/vod-content/15449359317969545217/91fd86bf-041f-4687-b9b4-d9c8f19df7c8_169_1080p.mp4",
+      "type": "video/mp4",
+      "width": 1280,
+      "height": 720,
+      "bitrate": 256,
+      "delivery": "progressive"
+    }
+  ],
+  "impression_urls": [
+    

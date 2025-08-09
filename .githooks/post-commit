@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+echo "[post-commit] Changed files:" >&2
+echo "$CHANGED" | sed 's/^/  - /'
+if echo "$CHANGED" | grep -E '^(docs/|mkdocs.yml)' >/dev/null 2>&1; then
+  if command -v mkdocs >/dev/null 2>&1; then
+    mkdocs build -q || echo "[post-commit] mkdocs build failed (non-blocking)" >&2
+  fi
+fi
+exit 0

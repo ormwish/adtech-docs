@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+FILES=$(git diff --cached --name-only | tr '\n' ' ')
+if [ -z "$FILES" ]; then
+  exit 0
+fi
+if command -v pre-commit >/dev/null 2>&1; then
+  echo "[pre-commit] running on: $FILES"
+  pre-commit run --files $FILES || exit 1
+  git diff --name-only | while read -r f; do
+    test -f "$f" && git add "$f"
+  done
+else
+  echo "[pre-commit] pre-commit not installed (pip install -r requirements-dev.txt)" >&2
+fi
+exit 0

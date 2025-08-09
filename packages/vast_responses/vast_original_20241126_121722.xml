@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<VAST version="3.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://specs.adfox.ru/uploads/vast.xsd">
+<Ad id="13454415">
+<InLine>
+<AdSystem>AdFox.Ru</AdSystem>
+<AdTitle>Linear Video Ad</AdTitle>
+<Description>video ad</Description>
+<Error><![CDATA[https://ads.adfox.ru/721500/event?hash=e2b5d79c48d595e1&rand=lweegtw&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=r&p2=hyxp]]></Error>
+<Impression id="Adfox">
+<![CDATA[https://ads.adfox.ru/721500/event?hash=7c336707bba7a6fb&rand=bnrfpxi&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=b&p2=hyxp]]>
+</Impression>
+<Impression id="thirdparty">
+<![CDATA[]]>
+</Impression>
+<Impression id="thirdparty">
+<![CDATA[]]>
+</Impression>
+<Impression id="thirdparty">
+<![CDATA[]]>
+</Impression>
+<Impression id="thirdparty">
+<![CDATA[]]>
+</Impression>
+<Creatives>
+<Creative id="13454415/3220137">
+<Linear skipoffset="05:00">
+
+<Duration>00:00:20</Duration>
+
+<TrackingEvents>
+<Tracking event="creativeView"><![CDATA[https://ads.adfox.ru/721500/event?hash=d1f8c925fcce06cb&rand=kawizpu&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=c&p2=hyxp]]></Tracking>
+<Tracking event="start"><![CDATA[https://ads.adfox.ru/721500/event?hash=e04aed719ca74569&rand=itxzmxx&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=d&p2=hyxp]]></Tracking>
+<Tracking event="start"><![CDATA[]]></Tracking>
+<Tracking event="firstQuartile"><![CDATA[https://ads.adfox.ru/721500/event?hash=ebe1da9785a5e486&rand=gyoxbbh&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=e&p2=hyxp]]></Tracking>
+<Tracking event="firstQuartile"><![CDATA[]]></Tracking>
+<Tracking event="midpoint"><![CDATA[https://ads.adfox.ru/721500/event?hash=bafe4724f6fe075f&rand=nugftlp&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=f&p2=hyxp]]></Tracking>
+<Tracking event="midpoint"><![CDATA[]]></Tracking>
+<Tracking event="thirdQuartile"><![CDATA[https://ads.adfox.ru/721500/event?hash=269e09a237bbd92f&rand=jdtbsvf&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=g&p2=hyxp]]></Tracking>
+<Tracking event="thirdQuartile"><![CDATA[]]></Tracking>
+<Tracking event="complete"><![CDATA[https://ads.adfox.ru/721500/event?hash=11de19dbabf87c2b&rand=djsbmxn&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=h&p2=hyxp]]></Tracking>
+<Tracking event="complete"><![CDATA[]]></Tracking>
+<Tracking event="mute"><![CDATA[https://ads.adfox.ru/721500/event?hash=971115705d02c53f&rand=dkxhyel&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=i&p2=hyxp]]></Tracking>
+<Tracking event="unmute"><![CDATA[https://ads.adfox.ru/721500/event?hash=93a10ce2434ec30b&rand=ijjfcfg&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=j&p2=hyxp]]></Tracking>
+<Tracking event="pause"><![CDATA[https://ads.adfox.ru/721500/event?hash=86a07d022d6fab74&rand=jgzkbwj&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=k&p2=hyxp]]></Tracking>
+<Tracking event="resume"><![CDATA[https://ads.adfox.ru/721500/event?hash=a4b4c41959cafecb&rand=ktfazau&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=l&p2=hyxp]]></Tracking>
+<Tracking event="fullscreen"><![CDATA[https://ads.adfox.ru/721500/event?hash=85c1db22e7e63405&rand=kuixiqw&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=n&p2=hyxp]]></Tracking>
+<Tracking event="exitFullscreen"><![CDATA[https://ads.adfox.ru/721500/event?hash=d3d2e81c3a36ffce&rand=nhehzlt&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=o&p2=hyxp]]></Tracking>
+<Tracking event="close"><![CDATA[https://ads.adfox.ru/721500/event?hash=7829aa856ef50e2d&rand=ctokftc&p5=bdlmzn&sj=_3TDKwWWj1PTzc3Kfqsy31YrSG_vKfOlvxphi57KmMJkD0e0Uqz4U38xxpvo3w%3D%3D&lts=fpvmilu&pr=a&p1=dfcbb&rqs=IgYbY0MGaRIikkVnDJklHTCYluux7Xlk&pm=m&p2=hyxp]]></Tracking>
+</TrackingEvents>
+
+<AdParameters></AdParameters>
+
+<VideoClicks>
+<ClickThrough><![CDATA[]]></ClickThrough>
+<ClickTracking id="thirdparty">
+<![CDATA[]]>
+</ClickTracking>
+</VideoClicks>
+
+<MediaFiles>
+<MediaFile type="video/mp4" width="1280" height="720" bitrate="256" delivery="progressive"><![CDATA[https://strm.yandex.ru/vh-adfox-converted/vod-content/15449359317969545217/91fd86bf-041f-4687-b9b4-d9c8f19df7c8_169_1080p.mp4]]></MediaFile>
+</MediaFiles>
+
+</Linear>
+</Creative>
+</Creatives>
+
+<Extensions>
+<Extension type="skipTime2"> 05:00 </Extension>
+</Extensions> 
+</InLine>
+</Ad>
+</VAST>

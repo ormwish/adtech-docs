@@ -1,0 +1,76 @@
+{
+  "id": "13454415",
+  "duration": 20,
+  "skip_offset": "05:00",
+  "tracking_events": [
+    {
+      "event": "creativeView",
+      "url": "https://ads.adfox.ru/721500/event?hash=8e0da0d1cd04f133&rand=ieesfwg&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=c&p2=hyxp"
+    },
+    {
+      "event": "start",
+      "url": "https://ads.adfox.ru/721500/event?hash=394e95f78cd237a2&rand=mvkxjln&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=d&p2=hyxp"
+    },
+    {
+      "event": "firstQuartile",
+      "url": "https://ads.adfox.ru/721500/event?hash=cb77eb34e8b19bd6&rand=kbhchuc&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=e&p2=hyxp"
+    },
+    {
+      "event": "midpoint",
+      "url": "https://ads.adfox.ru/721500/event?hash=e5445514754b34e5&rand=nozpzn&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=f&p2=hyxp"
+    },
+    {
+      "event": "thirdQuartile",
+      "url": "https://ads.adfox.ru/721500/event?hash=02d7971afb5680c7&rand=cqjpkkn&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=g&p2=hyxp"
+    },
+    {
+      "event": "complete",
+      "url": "https://ads.adfox.ru/721500/event?hash=2debd8d4268d93db&rand=drjbdns&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=h&p2=hyxp"
+    },
+    {
+      "event": "mute",
+      "url": "https://ads.adfox.ru/721500/event?hash=d73418163aedfa93&rand=mlgqcwy&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=i&p2=hyxp"
+    },
+    {
+      "event": "unmute",
+      "url": "https://ads.adfox.ru/721500/event?hash=22959afb796ac21a&rand=jenhgec&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=j&p2=hyxp"
+    },
+    {
+      "event": "pause",
+      "url": "https://ads.adfox.ru/721500/event?hash=8784039ee549dcf5&rand=ignfspy&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=k&p2=hyxp"
+    },
+    {
+      "event": "resume",
+      "url": "https://ads.adfox.ru/721500/event?hash=e2afcda35dee970f&rand=duzgjpy&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=l&p2=hyxp"
+    },
+    {
+      "event": "fullscreen",
+      "url": "https://ads.adfox.ru/721500/event?hash=26c4cd006029a2f1&rand=spfnko&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=n&p2=hyxp"
+    },
+    {
+      "event": "exitFullscreen",
+      "url": "https://ads.adfox.ru/721500/event?hash=5aaab242e39cefc9&rand=iigzggq&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=o&p2=hyxp"
+    },
+    {
+      "event": "close",
+      "url": "https://ads.adfox.ru/721500/event?hash=d7e28fbc9eb7d5e5&rand=lvpydjt&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=m&p2=hyxp"
+    }
+  ],
+  "media_files": [
+    {
+      "url": "https://strm.yandex.ru/vh-adfox-converted/vod-content/15449359317969545217/91fd86bf-041f-4687-b9b4-d9c8f19df7c8_169_1080p.mp4",
+      "type": "video/mp4",
+      "width": 1280,
+      "height": 720,
+      "bitrate": 256,
+      "delivery": "progressive"
+    }
+  ],
+  "impression_urls": [
+    {
+      "url": "https://ads.adfox.ru/721500/event?hash=522cb35ba53ccc48&rand=diuuxdx&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=b&p2=hyxp",
+      "id": "Adfox"
+    }
+  ],
+  "error_url": "https://ads.adfox.ru/721500/event?hash=778f00fdc5771f29&rand=muvzald&p5=bdlmzn&sj=aX7QUwjENrkfyOMK8kLWyka8OrfYruSFX5ZhmRFdxVKSEImFXp0CvYgZtV3D7Q%3D%3D&lts=fpvmkod&pr=a&p1=dfcbb&rqs=p_Mb7CA21Xunl0VnounArLP2VHahv6S9&pm=r&p2=hyxp"
+}
