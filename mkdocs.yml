@@ -1,0 +1,53 @@
+site_name: AdTech Inventory Splitting
+site_description: Interactive documentation for Inventory Splitting and Ad Pod Logic
+
+docs_dir: docs
+site_dir: site
+
+nav:
+  - Home: index.md
+  - Inventory:
+      - Request Split: inventory/request_split.md
+      - Pod Split: inventory/pod_split.md
+      - Session Split: inventory/session_split.md
+  - Pod Bidding:
+      - Structured: pod_bidding/structured.md
+      - Dynamic: pod_bidding/dynamic.md
+      - Hybrid: pod_bidding/hybrid.md
+  - Eligibility:
+      - Rules: eligibility/rules.md
+      - Fallback: eligibility/fallback.md
+  - Scan (Drafts): scan/_index.md
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - toc.integrate
+    - tags
+
+plugins:
+  - search
+  - mermaid2
+  - awesome-pages
+  - tags:
+      tags_file: tags.md
+  - macros
+  - git-revision-date-localized:
+    fallback_to_build_date: true
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets
+  - tables
+  - pymdownx.tabbed
+  - attr_list
+  - md_in_html
