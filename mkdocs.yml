@@ -37,7 +37,7 @@ plugins:
       tags_file: tags.md
   - macros
   - git-revision-date-localized:
-    fallback_to_build_date: true
+      fallback_to_build_date: true
 
 markdown_extensions:
   - admonition
@@ -48,6 +48,9 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.snippets
   - tables
+  - pymdownx.tabbed
+  - attr_list
+  - md_in_html
   - pymdownx.tabbed
   - attr_list
   - md_in_html

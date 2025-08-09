@@ -1,0 +1,212 @@
+# Enhanced Three-Stream AdTech Architecture
+direction: right
+
+# Client Layer
+client_layer: {
+  label: "Client Layer"
+  style.fill: "#f8f9fa"
+  style.stroke: "#dee2e6"
+  
+  mobile_app: {
+    shape: person
+    label: "Mobile App\nUser"
+    style.fill: "#e3f2fd"
+    style.stroke: "#1976d2"
+  }
+  
+  web_browser: {
+    shape: person  
+    label: "Web Browser\nUser"
+    style.fill: "#e3f2fd"
+    style.stroke: "#1976d2"
+  }
+  
+  ctv_device: {
+    shape: person
+    label: "Connected TV\nViewer"
+    style.fill: "#e3f2fd"
+    style.stroke: "#1976d2"
+  }
+}
+
+# Load Balancer & API Gateway
+api_gateway: {
+  shape: hexagon
+  label: "API Gateway\n& Load Balancer"
+  style.fill: "#fff3e0"
+  style.stroke: "#f57c00"
+}
+
+# Stream 1: Client-to-Ad Flow
+stream1: {
+  label: "Stream 1: Client → Ad"
+  style.fill: "#e8f5e8"
+  style.stroke: "#388e3c"
+  
+  ssp: {
+    shape: hexagon
+    label: "Supply-Side\nPlatform (SSP)"
+    style.fill: "#e8f5e8"
+    style.stroke: "#388e3c"
+  }
+  
+  ad_exchange: {
+    shape: diamond
+    label: "Ad Exchange\n& Auction"
+    style.fill: "#e0f2f1"
+    style.stroke: "#00695c"
+  }
+  
+  ad_server: {
+    shape: cylinder
+    label: "Ad Server\n& CDN"
+    style.fill: "#e8f5e8"
+    style.stroke: "#388e3c"
+  }
+}
+
+# Stream 2: Ad-to-Client Flow  
+stream2: {
+  label: "Stream 2: Ad → Client"
+  style.fill: "#fce4ec"
+  style.stroke: "#e91e63"
+  
+  creative_server: {
+    shape: cylinder
+    label: "Creative\nServer"
+    style.fill: "#fce4ec"
+    style.stroke: "#e91e63"
+  }
+  
+  video_cdn: {
+    shape: cloud
+    label: "Video CDN\n& Streaming"
+    style.fill: "#f3e5f5"
+    style.stroke: "#7b1fa2"
+  }
+  
+  tracking_pixels: {
+    shape: rectangle
+    label: "Tracking\nPixels"
+    style.fill: "#fce4ec"  
+    style.stroke: "#e91e63"
+  }
+}
+
+# Stream 3: Decision Making & Analytics
+stream3: {
+  label: "Stream 3: Decision Making & Analytics"
+  style.fill: "#fff8e1"
+  style.stroke: "#ff8f00"
+  
+  dsp: {
+    shape: hexagon
+    label: "Demand-Side\nPlatform (DSP)"
+    style.fill: "#fff8e1"
+    style.stroke: "#ff8f00"
+  }
+  
+  dmp: {
+    shape: cylinder
+    label: "Data Management\nPlatform (DMP)"
+    style.fill: "#fff3e0"
+    style.stroke: "#f57c00"
+  }
+  
+  analytics: {
+    shape: cloud
+    label: "Real-time\nAnalytics"
+    style.fill: "#fff8e1"
+    style.stroke: "#ff8f00"
+  }
+  
+  ml_engine: {
+    shape: oval
+    label: "ML/AI\nOptimization"
+    style.fill: "#f3e5f5"
+    style.stroke: "#7b1fa2"
+  }
+}
+
+# Infrastructure Layer
+infrastructure: {
+  label: "Infrastructure & Monitoring"
+  style.fill: "#f5f5f5"
+  style.stroke: "#9e9e9e"
+  
+  message_queue: {
+    shape: rectangle
+    label: "Message Queue\n(Kafka/Redis)"
+    style.fill: "#f5f5f5"
+    style.stroke: "#9e9e9e"
+  }
+  
+  monitoring: {
+    shape: rectangle
+    label: "Monitoring\n& Logging"
+    style.fill: "#f5f5f5"
+    style.stroke: "#9e9e9e"
+  }
+  
+  cache_layer: {
+    shape: cylinder
+    label: "Distributed\nCache"
+    style.fill: "#f5f5f5"
+    style.stroke: "#9e9e9e"
+  }
+}
+
+# Main Flows
+client_layer -> api_gateway: "Ad Request"
+api_gateway -> stream1.ssp: "Inventory\nAvailable"
+
+# Stream 1 Flow
+stream1.ssp -> stream1.ad_exchange: "Bid Request"
+stream1.ad_exchange -> stream3.dsp: "RTB Auction"
+stream3.dsp -> stream1.ad_exchange: "Bid Response"
+stream1.ad_exchange -> stream1.ad_server: "Winning Ad"
+
+# Stream 2 Flow  
+stream1.ad_server -> stream2.creative_server: "Creative Request"
+stream2.creative_server -> stream2.video_cdn: "Asset Delivery"
+stream2.video_cdn -> api_gateway: "Ad Content"
+api_gateway -> client_layer: "Final Ad"
+
+# Stream 3 Analytics Flow
+stream1.ssp -> stream3.analytics: "Impression Data"
+stream2.tracking_pixels -> stream3.analytics: "Interaction Data"
+stream3.dsp -> stream3.dmp: "Campaign Data"
+stream3.ml_engine -> stream3.dsp: "Optimization\nSignals"
+
+# Infrastructure Connections
+stream1 -> infrastructure.message_queue: "Event Stream"
+stream2 -> infrastructure.cache_layer: "Asset Cache"
+stream3 -> infrastructure.monitoring: "Metrics & Logs"
+
+# Data Flows (dashed lines)
+stream3.analytics -> stream3.ml_engine: {
+  label: "Learning Data"
+  style.stroke-dash: 5
+  style.stroke: "#ff9800"
+}
+
+infrastructure.cache_layer -> stream2.creative_server: {
+  label: "Cache Hit"
+  style.stroke-dash: 3
+  style.stroke: "#4caf50"
+}
+
+# Performance Annotations
+latency_note: {
+  near: api_gateway
+  shape: text
+  label: "< 100ms\nTotal Latency"
+  style.font-size: 12
+}
+
+throughput_note: {
+  near: infrastructure.message_queue
+  shape: text  
+  label: "1M+ QPS\nPeak Traffic"
+  style.font-size: 12
+}

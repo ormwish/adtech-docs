@@ -1,0 +1,195 @@
+# Three-Stream AdServing Architecture
+direction: right
+
+# Client Stream
+client_stream: {
+  label: "Client Stream"
+  style.fill: "#e3f2fd"
+  style.stroke: "#1976d2"
+  
+  mobile_app: {
+    label: "Mobile App\nSDK"
+    shape: rectangle
+    style.fill: "#bbdefb"
+  }
+  
+  player: {
+    label: "Video Player\nVAST/VPAID"
+    shape: rectangle
+    style.fill: "#90caf9"
+  }
+  
+  metrics: {
+    label: "Client-side\nMetrics"
+    shape: oval
+    style.fill: "#64b5f6"
+  }
+}
+
+# Ad Stream
+ad_stream: {
+  label: "Ad Stream"
+  style.fill: "#e8f5e8"
+  style.stroke: "#388e3c"
+  
+  ad_server: {
+    label: "Ad Server\nCore"
+    shape: cylinder
+    style.fill: "#c8e6c9"
+  }
+  
+  creative_store: {
+    label: "Creative\nAsset Store"
+    shape: cylinder
+    style.fill: "#a5d6a7"
+  }
+  
+  delivery_engine: {
+    label: "Delivery\nEngine"
+    shape: hexagon
+    style.fill: "#81c784"
+  }
+}
+
+# Decision Stream
+decision_stream: {
+  label: "Decision Stream"
+  style.fill: "#fff3e0"
+  style.stroke: "#f57c00"
+  
+  bid_manager: {
+    label: "Bid\nManager"
+    shape: diamond
+    style.fill: "#ffcc02"
+  }
+  
+  targeting_engine: {
+    label: "Targeting\nEngine"
+    shape: hexagon
+    style.fill: "#ffb74d"
+  }
+  
+  optimization: {
+    label: "ML\nOptimization"
+    shape: oval
+    style.fill: "#ff9800"
+  }
+}
+
+# External integrations
+external: {
+  label: "External Systems"
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  
+  dsp_connections: {
+    label: "DSP\nConnections"
+    shape: cloud
+    style.fill: "#e1bee7"
+  }
+  
+  data_providers: {
+    label: "Data\nProviders"
+    shape: cloud
+    style.fill: "#ce93d8"
+  }
+  
+  analytics_platform: {
+    label: "Analytics\nPlatform"
+    shape: cylinder
+    style.fill: "#ba68c8"
+  }
+}
+
+# Data stores
+data_layer: {
+  label: "Data Layer"
+  style.fill: "#fce4ec"
+  style.stroke: "#e91e63"
+  
+  user_profiles: {
+    label: "User\nProfiles"
+    shape: cylinder
+    style.fill: "#f8bbd9"
+  }
+  
+  campaign_data: {
+    label: "Campaign\nData"
+    shape: cylinder
+    style.fill: "#f48fb1"
+  }
+  
+  inventory_state: {
+    label: "Inventory\nState"
+    shape: cylinder
+    style.fill: "#f06292"
+  }
+}
+
+# Stream interactions
+client_stream.mobile_app -> ad_stream.ad_server: {
+  label: "1. Ad request"
+  style.stroke: "#1976d2"
+  style.stroke-width: 3
+}
+
+ad_stream.ad_server -> decision_stream.bid_manager: {
+  label: "2. Bid request"
+  style.stroke: "#388e3c"
+  style.stroke-width: 3
+}
+
+decision_stream.targeting_engine -> data_layer.user_profiles: "User lookup"
+decision_stream.bid_manager -> external.dsp_connections: "RTB auction"
+
+external.dsp_connections -> decision_stream.bid_manager: "Bid responses"
+decision_stream.bid_manager -> ad_stream.delivery_engine: {
+  label: "3. Winning creative"
+  style.stroke: "#f57c00"
+  style.stroke-width: 3
+}
+
+ad_stream.delivery_engine -> ad_stream.creative_store: "Asset retrieval"
+ad_stream.delivery_engine -> client_stream.player: {
+  label: "4. Ad delivery"
+  style.stroke: "#e91e63"
+  style.stroke-width: 3
+}
+
+# Analytics flows
+client_stream.metrics -> external.analytics_platform: {
+  label: "Client metrics"
+  style.stroke-dash: 5
+}
+
+ad_stream.ad_server -> external.analytics_platform: {
+  label: "Serving metrics"
+  style.stroke-dash: 5
+}
+
+decision_stream.optimization -> external.analytics_platform: {
+  label: "Decision metrics"
+  style.stroke-dash: 5
+}
+
+# Optimization feedback
+external.analytics_platform -> decision_stream.optimization: {
+  label: "ML training data"
+  style.stroke-dash: 3
+  style.stroke: "#9c27b0"
+}
+
+decision_stream.optimization -> decision_stream.targeting_engine: {
+  label: "Model updates"
+  style.stroke-dash: 3
+  style.stroke: "#9c27b0"
+}
+
+# Data synchronization
+external.data_providers -> data_layer.user_profiles: {
+  label: "Profile enrichment"
+  style.stroke-dash: 5
+}
+
+data_layer.campaign_data -> decision_stream.bid_manager: "Campaign rules"
+data_layer.inventory_state -> ad_stream.ad_server: "Availability data"

@@ -44,6 +44,30 @@
 				". ./.venv/Scripts/Activate.ps1; mkdocs build"
 			],
 			"problemMatcher": []
+		},
+		{
+			"label": "D2: Build Diagrams",
+			"type": "shell",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				". ./.venv/Scripts/Activate.ps1; python scripts\\d2_build.py"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "D2: Watch and Build",
+			"type": "shell",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				". ./.venv/Scripts/Activate.ps1; python scripts\\d2_build.py --watch"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

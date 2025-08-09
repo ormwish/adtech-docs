@@ -1,0 +1,95 @@
+# Pod Structure and Splitting Architecture
+direction: down
+
+# Main pod container
+pod_container: {
+  label: "Ad Pod Container (30s)"
+  style.fill: "#e3f2fd"
+  style.stroke: "#1976d2"
+  style.stroke-width: 3
+  
+  # Pre-roll slot
+  preroll: {
+    label: "Pre-roll\n(5s)"
+    shape: rectangle
+    style.fill: "#ffebee"
+    style.stroke: "#d32f2f"
+  }
+  
+  # Mid-roll slots
+  midroll_1: {
+    label: "Mid-roll 1\n(15s)"
+    shape: rectangle
+    style.fill: "#e8f5e8"
+    style.stroke: "#388e3c"
+  }
+  
+  midroll_2: {
+    label: "Mid-roll 2\n(15s)"
+    shape: rectangle
+    style.fill: "#e8f5e8"
+    style.stroke: "#388e3c"
+  }
+  
+  # Post-roll slot
+  postroll: {
+    label: "Post-roll\n(5s)"
+    shape: rectangle
+    style.fill: "#fff3e0"
+    style.stroke: "#f57c00"
+  }
+}
+
+# Splitting decision engine
+decision_engine: {
+  label: "Pod Splitting Engine"
+  shape: diamond
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+}
+
+# Input factors
+factors: {
+  label: "Splitting Factors"
+  style.fill: "#f5f5f5"
+  
+  content_length: "Content Duration"
+  user_profile: "User Engagement Profile"
+  advertiser_demand: "Advertiser Demand"
+  frequency_caps: "Frequency Caps"
+  revenue_optimization: "Revenue Goals"
+}
+
+# Output strategies
+strategies: {
+  label: "Splitting Strategies"
+  style.fill: "#f5f5f5"
+  
+  front_loaded: "Front-loaded:\nHigh-value ads first"
+  balanced: "Balanced:\nEven distribution"
+  back_loaded: "Back-loaded:\nRetention focus"
+  dynamic: "Dynamic:\nReal-time optimization"
+}
+
+# Flows
+factors -> decision_engine: "Input parameters"
+decision_engine -> pod_container: "Pod structure decision"
+decision_engine -> strategies: "Strategy selection"
+
+# Measurement feedback
+pod_container -> measurement: {
+  label: "Performance metrics"
+  style.stroke-dash: 5
+}
+
+measurement: {
+  shape: cylinder
+  label: "Measurement\n& Analytics"
+  style.fill: "#fce4ec"
+}
+
+measurement -> decision_engine: {
+  label: "Optimization feedback"
+  style.stroke-dash: 5
+  style.stroke: "#e91e63"
+}

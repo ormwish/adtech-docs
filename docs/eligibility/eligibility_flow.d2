@@ -1,0 +1,171 @@
+# Ad Eligibility and Fallback Flow
+direction: down
+
+# Initial request
+ad_request: {
+  label: "Ad Request"
+  shape: circle
+  style.fill: "#e3f2fd"
+  style.stroke: "#1976d2"
+}
+
+# Eligibility checks
+eligibility_engine: {
+  label: "Eligibility Engine"
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  
+  geo_check: {
+    label: "Geographic\nTargeting"
+    shape: rectangle
+    style.fill: "#e1bee7"
+  }
+  
+  demographic_check: {
+    label: "Demographic\nFiltering"
+    shape: rectangle
+    style.fill: "#e1bee7"
+  }
+  
+  frequency_check: {
+    label: "Frequency\nCap Check"
+    shape: rectangle
+    style.fill: "#e1bee7"
+  }
+  
+  brand_safety: {
+    label: "Brand Safety\nValidation"
+    shape: rectangle
+    style.fill: "#e1bee7"
+  }
+  
+  budget_check: {
+    label: "Campaign\nBudget Check"
+    shape: rectangle
+    style.fill: "#e1bee7"
+  }
+}
+
+# Decision point
+eligibility_decision: {
+  label: "Eligibility\nDecision"
+  shape: diamond
+  style.fill: "#fff3e0"
+  style.stroke: "#f57c00"
+}
+
+# Primary ad serving
+primary_serving: {
+  label: "Primary Ad Serving"
+  style.fill: "#e8f5e8"
+  style.stroke: "#388e3c"
+  
+  campaign_ad: {
+    label: "Campaign\nCreative"
+    shape: rectangle
+    style.fill: "#c8e6c9"
+  }
+  
+  tracking: {
+    label: "Impression\nTracking"
+    shape: oval
+    style.fill: "#a5d6a7"
+  }
+}
+
+# Fallback chain
+fallback_chain: {
+  label: "Fallback Chain"
+  style.fill: "#ffebee"
+  style.stroke: "#d32f2f"
+  
+  tier_1: {
+    label: "Tier 1:\nHouse Ads"
+    shape: rectangle
+    style.fill: "#ffcdd2"
+  }
+  
+  tier_2: {
+    label: "Tier 2:\nDirect Deals"
+    shape: rectangle
+    style.fill: "#ffcdd2"
+  }
+  
+  tier_3: {
+    label: "Tier 3:\nNetwork Ads"
+    shape: rectangle
+    style.fill: "#ffcdd2"
+  }
+  
+  tier_4: {
+    label: "Tier 4:\nDefault Creative"
+    shape: rectangle
+    style.fill: "#ffcdd2"
+  }
+}
+
+# Analytics and optimization
+analytics: {
+  label: "Analytics Engine"
+  shape: cylinder
+  style.fill: "#fce4ec"
+  style.stroke: "#e91e63"
+}
+
+# Flow connections
+ad_request -> eligibility_engine: "Request validation"
+
+eligibility_engine.geo_check -> eligibility_decision
+eligibility_engine.demographic_check -> eligibility_decision
+eligibility_engine.frequency_check -> eligibility_decision
+eligibility_engine.brand_safety -> eligibility_decision
+eligibility_engine.budget_check -> eligibility_decision
+
+eligibility_decision -> primary_serving: {
+  label: "✓ Eligible"
+  style.stroke: "#388e3c"
+  style.stroke-width: 3
+}
+
+eligibility_decision -> fallback_chain: {
+  label: "✗ Not Eligible"
+  style.stroke: "#d32f2f"
+  style.stroke-width: 3
+}
+
+primary_serving.campaign_ad -> primary_serving.tracking
+fallback_chain.tier_1 -> fallback_chain.tier_2: {
+  label: "If unavailable"
+  style.stroke-dash: 5
+}
+fallback_chain.tier_2 -> fallback_chain.tier_3: {
+  label: "If unavailable"
+  style.stroke-dash: 5
+}
+fallback_chain.tier_3 -> fallback_chain.tier_4: {
+  label: "If unavailable"
+  style.stroke-dash: 5
+}
+
+# Analytics feedback
+primary_serving -> analytics: "Success metrics"
+fallback_chain -> analytics: "Fallback metrics"
+analytics -> eligibility_engine: {
+  label: "Rule optimization"
+  style.stroke-dash: 5
+  style.stroke: "#e91e63"
+}
+
+# Rule configuration
+rule_config: {
+  label: "Eligibility Rules Configuration"
+  style.fill: "#f5f5f5"
+  style.stroke: "#757575"
+  
+  targeting_rules: "Geographic boundaries\nAge/gender filters\nInterest categories"
+  frequency_rules: "Daily impression caps\nSession limits\nCampaign frequency"
+  business_rules: "Brand safety keywords\nContent category restrictions\nAdvertiser blacklists"
+  fallback_rules: "Priority ordering\nTimeout thresholds\nDefault creative selection"
+}
+
+rule_config -> eligibility_engine: "Configuration"

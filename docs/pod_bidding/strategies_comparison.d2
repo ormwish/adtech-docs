@@ -1,0 +1,95 @@
+# Pod Bidding Strategies Comparison
+direction: down
+
+# Three main strategies
+strategies: {
+  label: "Pod Bidding Strategies"
+  style.fill: "#f5f5f5"
+  style.stroke: "#424242"
+
+  structured: {
+    label: "Structured Bidding"
+    style.fill: "#e3f2fd"
+    style.stroke: "#1976d2"
+
+    description: "Fixed positions\nPredetermined pricing\nPredictable inventory"
+    fill_rate: "Fill Rate: 85%"
+    avg_cpm: "Avg CPM: USD 6.00"
+    complexity: "Complexity: Low"
+  }
+
+  dynamic: {
+    label: "Dynamic Bidding"
+    style.fill: "#e8f5e8"
+    style.stroke: "#388e3c"
+
+    description: "Flexible positioning\nMarket-driven pricing\nOptimized yield"
+    fill_rate: "Fill Rate: 95%"
+    avg_cpm: "Avg CPM: USD 7.50"
+    complexity: "Complexity: High"
+  }
+
+  hybrid: {
+    label: "Hybrid Bidding"
+    style.fill: "#fff3e0"
+    style.stroke: "#f57c00"
+
+    description: "Best of both worlds\nAdaptive strategies\nMaximum revenue"
+    fill_rate: "Fill Rate: 92%"
+    avg_cpm: "Avg CPM: USD 8.20"
+    complexity: "Complexity: Medium"
+  }
+}
+
+# Decision engine
+decision_engine: {
+  label: "Strategy Selection Engine"
+  shape: diamond
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+}
+
+# Input factors
+factors: {
+  label: "Selection Factors"
+  style.fill: "#fce4ec"
+  style.stroke: "#e91e63"
+
+  inventory_volume: "Inventory Volume"
+  advertiser_relationships: "Advertiser Portfolio"
+  technical_capabilities: "Tech Infrastructure"
+  revenue_goals: "Revenue Targets"
+}
+
+# Outcomes
+outcomes: {
+  label: "Expected Outcomes"
+  style.fill: "#e0f2f1"
+  style.stroke: "#00695c"
+
+  revenue_optimization: "Revenue Optimization"
+  fill_rate_improvement: "Fill Rate Enhancement"
+  advertiser_satisfaction: "Advertiser ROI"
+  operational_efficiency: "Operational Simplicity"
+}
+
+# Flows
+factors -> decision_engine: "Input analysis"
+decision_engine -> strategies.structured: "Low complexity preference"
+decision_engine -> strategies.dynamic: "Maximum yield focus"
+decision_engine -> strategies.hybrid: "Balanced approach"
+
+strategies -> outcomes: "Strategy implementation"
+
+# Evolution path
+strategies.structured -> strategies.hybrid: {
+  label: "Evolution path"
+  style.stroke-dash: 5
+  style.stroke: "#ff9800"
+}
+
+strategies.dynamic -> strategies.hybrid: {
+  label: "Integration path"
+  style.stroke-dash: 5
+  style.stroke: "#ff9800"
+}

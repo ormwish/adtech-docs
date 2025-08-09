@@ -45,3 +45,23 @@ def define_env(env):
         for r in rows:
             lines.append(f"| [{r['title']}]({r['file']}) | {r.get('status','')} | {', '.join(r['tags'])} |")
         return '\n'.join(lines)
+
+
+def on_pre_build(config):
+    """Hook to build D2 diagrams before MkDocs build process."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    
+    # Check if D2 build script exists
+    d2_script = Path("scripts/d2_build.py")
+    if d2_script.exists():
+        try:
+            print("Building D2 diagrams...")
+            result = subprocess.run([sys.executable, str(d2_script)], 
+                                  capture_output=True, text=True, check=True)
+            print("D2 diagrams built successfully")
+        except subprocess.CalledProcessError as e:
+            print(f"Warning: D2 build failed: {e.stderr}")
+        except Exception as e:
+            print(f"Warning: Could not run D2 build: {e}")

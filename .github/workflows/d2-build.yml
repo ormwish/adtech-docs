@@ -1,0 +1,53 @@
+name: Build D2 Diagrams
+
+on:
+  push:
+    paths:
+      - 'docs/**/*.d2'
+      - 'scripts/d2_build.py'
+  pull_request:
+    paths:
+      - 'docs/**/*.d2'
+      - 'scripts/d2_build.py'
+
+jobs:
+  build-d2-diagrams:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Install D2
+      run: |
+        curl -fsSL https://d2lang.com/install.sh | sh
+        echo "$HOME/.local/bin" >> $GITHUB_PATH
+        
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Build D2 diagrams
+      run: |
+        python scripts/d2_build.py
+        
+    - name: Check for changes
+      id: changes
+      run: |
+        git diff --quiet docs/generated/d2/ || echo "changes=true" >> $GITHUB_OUTPUT
+        
+    - name: Commit and push changes
+      if: steps.changes.outputs.changes == 'true'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add docs/generated/d2/
+        git add docs/**/*_d2.md
+        git commit -m "Auto-build D2 diagrams [skip ci]" || exit 0
+        git push

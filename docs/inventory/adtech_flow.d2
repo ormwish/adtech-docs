@@ -1,0 +1,106 @@
+# AdTech Request Flow with D2
+direction: right
+
+Client: {
+  shape: person
+  label: "Mobile App\nUser"
+  style.fill: "#e1f5fe"
+}
+
+SSP: {
+  shape: hexagon
+  label: "Supply-Side\nPlatform"
+  style.fill: "#f3e5f5"
+}
+
+DSP: {
+  shape: hexagon  
+  label: "Demand-Side\nPlatform"
+  style.fill: "#e8f5e8"
+}
+
+AdServer: {
+  shape: cylinder
+  label: "Ad Server"
+  style.fill: "#fff3e0"
+}
+
+Analytics: {
+  shape: cloud
+  label: "Analytics\n& Reporting"
+  style.fill: "#fce4ec"
+}
+
+# Main RTB flow
+Client -> SSP: {
+  label: "1. Ad Request\n(app context, user profile)"
+  style.stroke: "#1976d2"
+  style.stroke-width: 3
+}
+
+SSP -> DSP: {
+  label: "2. Bid Request\n(inventory data, targeting)"
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 3
+}
+
+DSP -> SSP: {
+  label: "3. Bid Response\n(creative + CPM bid)"
+  style.stroke: "#388e3c"
+  style.stroke-width: 3
+}
+
+SSP -> AdServer: {
+  label: "4. Ad Decision\n(winning creative)"
+  style.stroke: "#f57c00"
+  style.stroke-width: 3
+}
+
+AdServer -> Client: {
+  label: "5. Ad Delivery\n(VAST/VPAID creative)"
+  style.stroke: "#c2185b"
+  style.stroke-width: 3
+}
+
+# Analytics and reporting flows
+SSP -> Analytics: {
+  label: "Auction metrics"
+  style.stroke-dash: 5
+}
+
+DSP -> Analytics: {
+  label: "Bid data"
+  style.stroke-dash: 5
+}
+
+AdServer -> Analytics: {
+  label: "Delivery stats"
+  style.stroke-dash: 5
+}
+
+Client -> Analytics: {
+  label: "User interactions"
+  style.stroke-dash: 5
+}
+
+# Inventory splitting concepts
+inventory_concepts: {
+  label: "Inventory Splitting Strategies"
+  style.fill: "#f5f5f5"
+  style.stroke: "#757575"
+  
+  request_level: "Request-level:\nApp monetization strategy"
+  pod_level: "Pod-level:\nSlot structure optimization" 
+  session_level: "Session-level:\nFrequency cap management"
+}
+
+# Bidding strategy concepts
+bidding_concepts: {
+  label: "Pod Bidding Strategies"
+  style.fill: "#f5f5f5"
+  style.stroke: "#757575"
+  
+  structured: "Structured:\nFixed position slots"
+  dynamic: "Dynamic:\nFlexible slot allocation"
+  hybrid: "Hybrid:\nAdaptive optimization"
+}

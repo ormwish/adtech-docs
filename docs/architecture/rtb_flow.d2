@@ -1,0 +1,216 @@
+# Real-Time Bidding Architecture
+direction: down
+
+# User & Context Layer
+user_context: {
+  label: "User Context & Targeting"
+  style.fill: "#e3f2fd"
+  style.stroke: "#1976d2"
+  
+  user: {
+    shape: person
+    label: "User"
+  }
+  
+  context_data: {
+    shape: rectangle
+    label: "Context:\n• Device Type\n• Location\n• Time\n• Content"
+  }
+  
+  user_profile: {
+    shape: cylinder
+    label: "User Profile\n& History"
+  }
+}
+
+# Publisher & SSP Layer
+publisher_layer: {
+  label: "Publisher & Supply"
+  style.fill: "#e8f5e8"
+  style.stroke: "#388e3c"
+  
+  publisher: {
+    shape: rectangle
+    label: "Publisher\nWebsite/App"
+  }
+  
+  ssp: {
+    shape: hexagon
+    label: "Supply-Side\nPlatform"
+  }
+  
+  inventory: {
+    shape: cylinder
+    label: "Inventory\nManagement"
+  }
+}
+
+# Ad Exchange & Auction
+exchange_layer: {
+  label: "Ad Exchange & Auction Engine"
+  style.fill: "#fff3e0"
+  style.stroke: "#f57c00"
+  
+  ad_exchange: {
+    shape: diamond
+    label: "Ad Exchange"
+  }
+  
+  auction_engine: {
+    shape: oval
+    label: "Auction\nEngine"
+  }
+  
+  price_floors: {
+    shape: rectangle
+    label: "Price Floors\n& Rules"
+  }
+}
+
+# DSP & Demand Layer
+demand_layer: {
+  label: "Demand-Side Platforms"
+  style.fill: "#fce4ec"
+  style.stroke: "#e91e63"
+  
+  dsp1: {
+    shape: hexagon
+    label: "DSP 1"
+  }
+  
+  dsp2: {
+    shape: hexagon
+    label: "DSP 2"
+  }
+  
+  dsp3: {
+    shape: hexagon
+    label: "DSP 3"
+  }
+  
+  bidder: {
+    shape: oval
+    label: "Bidding\nEngine"
+  }
+}
+
+# Advertiser & Campaign Layer
+advertiser_layer: {
+  label: "Advertisers & Campaigns"
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  
+  advertiser1: {
+    shape: rectangle
+    label: "Advertiser A\nCampaigns"
+  }
+  
+  advertiser2: {
+    shape: rectangle
+    label: "Advertiser B\nCampaigns"
+  }
+  
+  budget_mgmt: {
+    shape: cylinder
+    label: "Budget\nManagement"
+  }
+  
+  targeting_rules: {
+    shape: rectangle
+    label: "Targeting\nRules"
+  }
+}
+
+# Decision & Delivery
+delivery_layer: {
+  label: "Decision & Ad Delivery"
+  style.fill: "#e0f2f1"
+  style.stroke: "#00695c"
+  
+  ad_server: {
+    shape: cylinder
+    label: "Ad Server"
+  }
+  
+  creative_cdn: {
+    shape: cloud
+    label: "Creative\nCDN"
+  }
+  
+  tracking: {
+    shape: rectangle
+    label: "Tracking &\nMeasurement"
+  }
+}
+
+# RTB Flow Sequence (numbered steps)
+step1: user_context.user -> publisher_layer.publisher: "1. Page/App Load"
+step2: publisher_layer.publisher -> publisher_layer.ssp: "2. Ad Request"
+step3: publisher_layer.ssp -> exchange_layer.ad_exchange: "3. Bid Request\n(User Context + Inventory)"
+
+# Auction Process
+step4: exchange_layer.ad_exchange -> demand_layer.dsp1: "4a. Bid Request"
+step4b: exchange_layer.ad_exchange -> demand_layer.dsp2: "4b. Bid Request"  
+step4c: exchange_layer.ad_exchange -> demand_layer.dsp3: "4c. Bid Request"
+
+# DSP Processing
+demand_layer.dsp1 -> advertiser_layer.targeting_rules: "Targeting Check"
+demand_layer.dsp2 -> advertiser_layer.budget_mgmt: "Budget Check"
+advertiser_layer.advertiser1 -> demand_layer.bidder: "Campaign Params"
+
+# Bid Responses
+step5: demand_layer.dsp1 -> exchange_layer.auction_engine: "5a. Bid Response\nUSD 2.50"
+step5b: demand_layer.dsp2 -> exchange_layer.auction_engine: "5b. Bid Response\nUSD 3.20"
+step5c: demand_layer.dsp3 -> exchange_layer.auction_engine: "5c. No Bid"
+
+# Auction Decision
+step6: exchange_layer.auction_engine -> exchange_layer.ad_exchange: "6. Auction Result\nWinner: DSP 2"
+step7: exchange_layer.ad_exchange -> publisher_layer.ssp: "7. Winning Ad\nCPM: USD 3.20"
+
+# Ad Delivery
+step8: publisher_layer.ssp -> delivery_layer.ad_server: "8. Serve Ad"
+step9: delivery_layer.ad_server -> delivery_layer.creative_cdn: "9. Creative Assets"
+step10: delivery_layer.creative_cdn -> user_context.user: "10. Final Ad Display"
+
+# Tracking & Analytics
+delivery_layer.tracking -> exchange_layer.ad_exchange: "Impression Tracking"
+delivery_layer.tracking -> demand_layer.dsp2: "Campaign Analytics"
+
+# Performance Metrics
+latency_sla: {
+  near: exchange_layer.auction_engine
+  shape: text
+  label: "< 100ms\nAuction SLA"
+  style.font-size: 12
+  style.fill: "#ffeb3b"
+}
+
+throughput_metric: {
+  near: exchange_layer.ad_exchange
+  shape: text
+  label: "10M+ QPS\nPeak Volume"
+  style.font-size: 12
+  style.fill: "#ffeb3b"
+}
+
+# Data Flows (background processes)
+user_context.user_profile -> demand_layer.dsp1: {
+  label: "User Data"
+  style.stroke-dash: 5
+  style.stroke: "#9c27b0"
+}
+
+advertiser_layer.budget_mgmt -> demand_layer.bidder: {
+  label: "Budget Updates"
+  style.stroke-dash: 3
+  style.stroke: "#ff5722"
+}
+
+# Revenue Split Annotation
+revenue_split: {
+  near: publisher_layer.ssp
+  shape: text
+  label: "Revenue Split:\n• Publisher: 70%\n• SSP: 15%\n• Exchange: 10%\n• DSP: 5%"
+  style.font-size: 10
+  style.fill: "#f1f8e9"
+}
