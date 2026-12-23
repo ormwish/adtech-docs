@@ -1,7 +1,0 @@
-name: pc-diag
-on: workflow_dispatch
-jobs:
-  diag:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo diag-ok
